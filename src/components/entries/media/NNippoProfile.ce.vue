@@ -1,6 +1,20 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
+/**
+ * 主催会社（日報ビジネス）の連絡先やSNSリンクを表示するコンポーネント
+ *
+ * @param {string} email - メールアドレス
+ * @param {string} x - X（旧Twitter）のURL
+ * @param {string} facebook - FacebookのURL
+ * @param {string} line - LINEのURL
+ * @param {string} tokyoTel - 東京オフィスの電話番号
+ * @param {string} tokyoFax - 東京オフィスのFAX番号
+ * @param {string} osakaTel - 大阪オフィスの電話番号
+ * @param {string} osakaFax - 大阪オフィスのFAX番号
+ */
+import LogoFacebook from '@/assets/images/logo-facebook.png'
+import LogoLine from '@/assets/images/logo-line.png'
+import LogoNippo from '@/assets/images/logo-nippo.png'
+import LogoX from '@/assets/images/logo-x.png'
 import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
@@ -9,42 +23,25 @@ import NImageBanner from '@/components/entries/parts/NImageBanner.ce.vue'
 import IconCall from '@/components/icons/IconCall.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconMail from '@/components/icons/IconMail.vue'
-import { useRouter } from '@/composables/useRouter'
 
-withDefaults(
-  defineProps<{
-    email?: string
-    facebook?: string
-    line?: string
-    tokyoTel?: string
-    tokyoFax?: string | undefined
-    osakaTel?: string
-    osakaFax?: string | undefined
-  }>(),
-  {
-    email: 'n-expo2@nippo-biz.co.jp',
-    facebook: 'https://www.facebook.com/nippo.biz/',
-    line: 'https://page.line.me/xsm9203w?openQrModal=true',
-    tokyoTel: '03(3262)3562',
-    osakaTel: '06(6265)9106',
-  },
-)
+const props = defineProps<{
+  email?: string
+  x?: string
+  facebook?: string
+  line?: string
+  tokyoTel?: string
+  tokyoFax?: string
+  osakaTel?: string
+  osakaFax?: string
+}>()
 
 const snsLogoSize = 40
-
-const { getImageById } = useRouter()
-
-const logoNippo = computed(() => getImageById('logo-nippo'))
-const logoFacebook = computed(() => getImageById('logo-facebook'))
-const logoLine = computed(() => getImageById('logo-line'))
 </script>
 
 <template>
   <address class="not-italic">
-    <!-- <NTitle>主催会社・お問い合わせ先</NTitle> -->
     <NImage
-      v-if="logoNippo"
-      :src="logoNippo.src"
+      :src="LogoNippo"
       :width="280"
       :height="34"
       alt="日報ビジネス株式会社"
@@ -55,8 +52,17 @@ const logoLine = computed(() => getImageById('logo-line'))
         <NContainerFlex gap="0.5"><IconMail />Email {{ email }}</NContainerFlex>
         <NContainerFlex>
           <NImageBanner
-            v-if="facebook && logoFacebook"
-            :src="logoFacebook.src"
+            v-if="props.x"
+            :src="LogoX"
+            :width="snsLogoSize"
+            :height="snsLogoSize"
+            :href="props.x"
+            type="external"
+            alt="x"
+          ></NImageBanner>
+          <NImageBanner
+            v-if="facebook"
+            :src="LogoFacebook"
             :width="snsLogoSize"
             :height="snsLogoSize"
             :href="facebook"
@@ -64,8 +70,8 @@ const logoLine = computed(() => getImageById('logo-line'))
             alt="Facebook"
           ></NImageBanner>
           <NImageBanner
-            v-if="line && logoLine"
-            :src="logoLine.src"
+            v-if="line"
+            :src="LogoLine"
             :width="snsLogoSize"
             :height="snsLogoSize"
             alt="LINE"

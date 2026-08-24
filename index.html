@@ -11,6 +11,7 @@
   <body>
     <noscript><iframe src="./noscript.html"></iframe></noscript>
     <n-app json-path="/json/config.json">
+      <!-- ページの見出し -->
       <n-card>
         <n-container-flex justify="between">
           <div>
@@ -27,7 +28,19 @@
           </n-tooltip-campaign>
         </n-container-flex>
       </n-card>
+      <!-- お問い合わせ -->
+      <n-card>
+        <n-nippo-profile
+          email="nexpo@nippo-biz.co.jp"
+          x="https://x.com/nippo_kankyo"
+          facebook="https://www.facebook.com/nippo.biz/"
+          line="https://page.line.me/xsm9203w?openQrModal=true"
+          tokyoTel="03(3262)3562"
+          osakaTel="06(6265)9106"
+        ></n-nippo-profile>
+      </n-card>
 
+      <!-- スライダー -->
       <n-card>
         <n-title>スライダー</n-title>
 
@@ -38,6 +51,7 @@
         <n-slider id="hero-slider-2" slides-per-view="3" space-between="8"></n-slider>
       </n-card>
 
+      <!-- ドロップダウン -->
       <n-card>
         <n-title>ドロップダウン</n-title>
         <n-disclosure>
@@ -75,6 +89,7 @@
         </n-disclosure>
       </n-card>
 
+      <!-- フォーム-->
       <n-card>
         <n-title>フォーム</n-title>
         <n-input-wrapper title="テキスト入力" required>
@@ -91,6 +106,7 @@
         </n-input-wrapper>
       </n-card>
 
+      <!-- 折り畳み -->
       <n-card>
         <n-title>折りたたみ</n-title>
         <n-collapsible>
@@ -126,6 +142,7 @@
         </n-collapsible>
       </n-card>
 
+      <!-- 画像バナー -->
       <n-card>
         <n-title>画像バナー</n-title>
         <n-image-banner
@@ -147,6 +164,7 @@
         ></n-image-banner>
       </n-card>
 
+      <!-- ツールチップ -->
       <n-card>
         <n-title>ツールチップ</n-title>
         <n-tooltip-info>
@@ -176,12 +194,15 @@
         </n-tooltip-info>
       </n-card>
 
+      <!-- テキスト -->
       <n-card>
         <n-title lv="h2">テキスト</n-title>
         <p><n-text as="strong">重要</n-text><n-text as="del">削除した</n-text></p>
         <p>
-          <n-text size="sm">小さい</n-text><n-text size="base">ベースサイズ</n-text
-          ><n-text size="lg">大きい</n-text>
+          <n-text size="sm">小さい</n-text><n-text size="base">ベースサイズ</n-text> ><n-text
+            size="lg"
+            >大きい</n-text
+          >
         </p>
         <p><n-text weight="bold">太い</n-text><n-text weight="light">細い</n-text></p>
         <p>
@@ -199,6 +220,7 @@
         </p>
       </n-card>
 
+      <!-- テーブル -->
       <n-card>
         <n-title lv="h2">テーブル</n-title>
         <table>
@@ -239,6 +261,7 @@
         </table>
       </n-card>
 
+      <!-- スケジュール -->
       <n-card>
         <n-title>スケジュール</n-title>
 
@@ -270,10 +293,8 @@
           </n-flow-card>
         </n-container-flex>
       </n-card>
-      <n-card>
-        <n-nippo-profile></n-nippo-profile>
-      </n-card>
 
+      <!-- リンク・チップ -->
       <n-card>
         <n-title>リンク・チップ</n-title>
 
@@ -301,6 +322,7 @@
         <n-link router-id="pdf">PDF</n-link>
       </n-card>
 
+      <!-- コンテナー -->
       <n-card>
         <n-title>コンテナー</n-title>
         <n-container-flex justify="center" justify-md="end">
@@ -321,6 +343,7 @@
         </n-container-flex>
       </n-card>
 
+      <!-- リスト -->
       <n-card>
         <n-title>リスト</n-title>
 
@@ -371,6 +394,7 @@
         </ol>
       </n-card>
 
+      <!-- バナー -->
       <n-card>
         <n-title>バナー</n-title>
         <n-banner color="orange" size="w-full" href="./">w-full</n-banner>
@@ -392,6 +416,7 @@
         <n-banner color="info" size="md" variant="text" href="./">aaa</n-banner>
       </n-card>
 
+      <!-- タイトル -->
       <n-card>
         <n-title-index>レベル2(インデックス)タイトル</n-title-index>
         <n-title lv="h2">レベル2(ページ)タイトル Title</n-title>
@@ -416,6 +441,7 @@
         </n-annotation>
       </n-card>
 
+      <!-- メディアコンテナ -->
       <n-card>
         <n-title>メディアコンテナ</n-title>
         <n-container-media
@@ -477,6 +503,7 @@
         </n-image>
       </n-card>
 
+      <!-- アラート -->
       <n-card>
         <n-title>アラート</n-title>
         <n-alert type="info">
@@ -491,6 +518,7 @@
         </n-alert>
       </n-card>
 
+      <!-- 新着情報 -->
       <n-card>
         <n-title>新着情報</n-title>
         <n-list>
@@ -522,6 +550,7 @@
         </n-list>
       </n-card>
 
+      <!-- ブレークポイント・固定表示 -->
       <n-breakpoint-switcher xl>
         <n-fixed position="bottom">
           <n-banner color="warning" size="xs" href="./"> 入場事前登録はこちら </n-banner>
@@ -549,6 +578,7 @@
     </n-app>
     <script type="module" src="/src/main.ts"></script>
     <script>
+      // スライダーの画像を設定
       const items = [
         { src: '/images/photos/2026-01.jpg', alt: '画像1', caption: 'キャプション1' },
         { src: '/images/photos/2026-02.jpg', alt: '画像2' },
