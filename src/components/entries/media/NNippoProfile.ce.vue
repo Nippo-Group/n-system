@@ -1,15 +1,6 @@
 <script setup lang="ts">
 /**
  * 主催会社（日報ビジネス）の連絡先やSNSリンクを表示するコンポーネント
- *
- * @param {string} email - メールアドレス
- * @param {string} x - X（旧Twitter）のURL
- * @param {string} facebook - FacebookのURL
- * @param {string} line - LINEのURL
- * @param {string} tokyoTel - 東京オフィスの電話番号
- * @param {string} tokyoFax - 東京オフィスのFAX番号
- * @param {string} osakaTel - 大阪オフィスの電話番号
- * @param {string} osakaFax - 大阪オフィスのFAX番号
  */
 import LogoFacebook from '@/assets/images/logo-facebook.png'
 import LogoLine from '@/assets/images/logo-line.png'
@@ -49,7 +40,7 @@ const snsLogoSize = 40
     ></NImage>
     <NContainerGrid cols="3">
       <NContainer1col>
-        <NContainerFlex gap="0.5"><IconMail />Email {{ email }}</NContainerFlex>
+        <NContainerFlex gap="0.5" v-if="email"> <IconMail />Email {{ email }} </NContainerFlex>
         <NContainerFlex>
           <NImageBanner
             v-if="props.x"
@@ -88,8 +79,8 @@ const snsLogoSize = 40
           <span>神田三崎町ビル</span>
         </NContainerFlex>
         <NContainerFlex>
-          <NContainerFlex gap="0.5"><IconCall />Tel {{ tokyoTel }}</NContainerFlex>
-          <NContainerFlex gap="0.5" v-if="tokyoFax"><IconFax />Fax {{ tokyoFax }}</NContainerFlex>
+          <NContainerFlex v-if="tokyoTel" gap="0.5"><IconCall />Tel {{ tokyoTel }}</NContainerFlex>
+          <NContainerFlex v-if="tokyoFax" gap="0.5"><IconFax />Fax {{ tokyoFax }}</NContainerFlex>
         </NContainerFlex>
       </div>
       <div>
@@ -100,8 +91,8 @@ const snsLogoSize = 40
           <span>JRE堺筋本町ビル2階</span>
         </NContainerFlex>
         <NContainerFlex>
-          <NContainerFlex gap="0.5"><IconCall />Tel {{ osakaTel }}</NContainerFlex>
-          <NContainerFlex gap="0.5" v-if="osakaFax"><IconFax />Fax {{ osakaFax }}</NContainerFlex>
+          <NContainerFlex v-if="osakaTel" gap="0.5"><IconCall />Tel {{ osakaTel }}</NContainerFlex>
+          <NContainerFlex v-if="osakaFax" gap="0.5"><IconFax />Fax {{ osakaFax }}</NContainerFlex>
         </NContainerFlex>
       </div>
     </NContainerGrid>
