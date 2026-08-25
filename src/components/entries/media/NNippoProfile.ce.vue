@@ -35,7 +35,7 @@ defineProps<
     <NContainerGrid cols="3">
       <NContainer1col>
         <NContainerFlex gap="0.5" v-if="email"> <IconMail />Email {{ email }} </NContainerFlex>
-        <NSnsList x="props.x" facebook="props.facebook" line="props.line"></NSnsList>
+        <NSnsList :x="x" :facebook="facebook" :line="line"></NSnsList>
       </NContainer1col>
       <div>
         <p class="text-xl font-bold">東京</p>
