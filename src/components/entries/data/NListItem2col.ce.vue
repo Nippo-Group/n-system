@@ -28,7 +28,7 @@ const commonClasses = 'p-2 sm:col-span-3 md:col-span-5 md:p-4 text-inherit'
 <template>
   <li class="grid grid-cols-1 border-b sm:grid-cols-4 md:grid-cols-6">
     <!-- 1列目 -->
-    <div class="p-2 font-bold md:p-4">
+    <div class="flex flex-col justify-center p-2 font-bold md:p-4">
       <time v-if="datetime" :datetime class="items-center">
         {{ labelTime }}
       </time>
