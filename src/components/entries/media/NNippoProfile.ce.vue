@@ -2,31 +2,25 @@
 /**
  * 主催会社（日報ビジネス）の連絡先やSNSリンクを表示するコンポーネント
  */
-import LogoFacebook from '@/assets/images/logo-facebook.png'
-import LogoLine from '@/assets/images/logo-line.png'
 import LogoNippo from '@/assets/images/logo-nippo.png'
-import LogoX from '@/assets/images/logo-x.png'
 import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
+import NSnsList, { type NSnsListProps } from '@/components/entries/media/NSnsList.ce.vue'
 import NImage from '@/components/entries/parts/NImage.ce.vue'
-import NImageBanner from '@/components/entries/parts/NImageBanner.ce.vue'
 import IconCall from '@/components/icons/IconCall.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 
-const props = defineProps<{
-  email?: string
-  x?: string
-  facebook?: string
-  line?: string
-  tokyoTel?: string
-  tokyoFax?: string
-  osakaTel?: string
-  osakaFax?: string
-}>()
-
-const snsLogoSize = 40
+defineProps<
+  {
+    email?: string
+    tokyoTel?: string
+    tokyoFax?: string
+    osakaTel?: string
+    osakaFax?: string
+  } & NSnsListProps
+>()
 </script>
 
 <template>
@@ -41,35 +35,7 @@ const snsLogoSize = 40
     <NContainerGrid cols="3">
       <NContainer1col>
         <NContainerFlex gap="0.5" v-if="email"> <IconMail />Email {{ email }} </NContainerFlex>
-        <NContainerFlex>
-          <NImageBanner
-            v-if="props.x"
-            :src="LogoX"
-            :width="snsLogoSize"
-            :height="snsLogoSize"
-            :href="props.x"
-            type="external"
-            alt="x"
-          ></NImageBanner>
-          <NImageBanner
-            v-if="facebook"
-            :src="LogoFacebook"
-            :width="snsLogoSize"
-            :height="snsLogoSize"
-            :href="facebook"
-            type="external"
-            alt="Facebook"
-          ></NImageBanner>
-          <NImageBanner
-            v-if="line"
-            :src="LogoLine"
-            :width="snsLogoSize"
-            :height="snsLogoSize"
-            alt="LINE"
-            :href="line"
-            type="external"
-          ></NImageBanner>
-        </NContainerFlex>
+        <NSnsList x="props.x" facebook="props.facebook" line="props.line"></NSnsList>
       </NContainer1col>
       <div>
         <p class="text-xl font-bold">東京</p>
