@@ -32,7 +32,7 @@ const aspectStyle = computed(() => {
       decoding="auto"
       :src="src"
       :alt="alt"
-      class="h-auto max-w-full bg-gray-50 align-top"
+      class="h-auto max-w-full align-top"
       :class="[cover ? 'object-cover' : 'object-contain']"
       :style="aspectStyle"
     />
