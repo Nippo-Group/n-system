@@ -7,7 +7,7 @@ import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
 import NSnsList, { type NSnsListProps } from '@/components/entries/media/NSnsList.ce.vue'
-import NImage from '@/components/entries/parts/NImage.ce.vue'
+import NImageBanner from '@/components/entries/parts/NImageBanner.ce.vue'
 import IconCall from '@/components/icons/IconCall.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconMail from '@/components/icons/IconMail.vue'
@@ -25,13 +25,14 @@ defineProps<
 
 <template>
   <address class="not-italic">
-    <NImage
+    <NImageBanner
       :src="LogoNippo"
       :width="280"
-      :height="34"
+      :height="46"
       alt="日報ビジネス株式会社"
-      class="my-2"
-    ></NImage>
+      href="https://www.nippo.co.jp/"
+      type="external"
+    ></NImageBanner>
     <NContainerGrid cols="3">
       <NContainer1col>
         <NContainerFlex gap="0.5" v-if="email"> <IconMail />Email {{ email }} </NContainerFlex>
