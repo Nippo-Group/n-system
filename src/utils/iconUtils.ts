@@ -12,6 +12,8 @@ import IconChevronRight from '@/components/icons/IconChevronRight.vue'
 import IconClock from '@/components/icons/IconClock.vue'
 import IconClose from '@/components/icons/IconClose.vue'
 import IconDisabledByDefault from '@/components/icons/IconDisabledByDefault.vue'
+import IconDoubleArrowLeft from '@/components/icons/IconDoubleArrowLeft.vue'
+import IconDoubleArrowRight from '@/components/icons/IconDoubleArrowRight.vue'
 import IconDownload from '@/components/icons/IconDownload.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconFilter from '@/components/icons/IconFilter.vue'
@@ -44,6 +46,8 @@ export const iconMap = {
   clock: IconClock,
   close: IconClose,
   'disabled-by-default': IconDisabledByDefault,
+  'double-arrow-right': IconDoubleArrowRight,
+  'double-arrow-left': IconDoubleArrowLeft,
   download: IconDownload,
   fax: IconFax,
   filter: IconFilter,
