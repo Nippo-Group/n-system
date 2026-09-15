@@ -126,7 +126,7 @@ export const useExhibitorsPage = (props: ExhibitorsPageProps, confirmRemove: Con
 
   // ブレークポイントによる切り替え
   const { isAtLeast } = useScreen()
-  const isDesktop = isAtLeast('xl')
+  const isDesktop = isAtLeast('lg')
 
   return {
     // lang

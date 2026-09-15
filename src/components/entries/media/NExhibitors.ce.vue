@@ -4,7 +4,6 @@ import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
 import NIcon from '@/components/entries/parts/NIcon.ce.vue'
-import NText from '@/components/entries/parts/NText.ce.vue'
 import NTitle from '@/components/entries/parts/NTitle.ce.vue'
 import BtnMenu from '@/components/features/BtnMenu.vue'
 import ExhibitorProfile from '@/components/features/exhibitors/ExhibitorProfile.vue'
@@ -76,62 +75,140 @@ const {
 </script>
 
 <template>
-  <NContainer1col>
-    <!-- 検索ツールバー -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
-      <!-- フォーム送信のデフォルト動作を無効化 -->
-      <form @submit.prevent class="md:col-span-3">
-        <InputSearch
-          v-model.trim="stateKeyword"
-          :datalist="genreLists[lang]"
-          :placeholder="isJapanese ? 'キーワードで検索' : 'Search by keyword'"
-          @update:model-value="stateKeyword ? updateStateSort('search') : updateStateSort('order')"
-        ></InputSearch>
-      </form>
+  <div class="grid grid-cols-3 gap-2">
+    <NContainer1col class="col-span-3 lg:col-span-2">
+      <!-- 検索ツールバー -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+        <!-- フォーム送信のデフォルト動作を無効化 -->
+        <form @submit.prevent class="md:col-span-3">
+          <InputSearch
+            v-model.trim="stateKeyword"
+            :datalist="genreLists[lang]"
+            :placeholder="isJapanese ? 'キーワードで検索' : 'Search by keyword'"
+            @update:model-value="
+              stateKeyword ? updateStateSort('search') : updateStateSort('order')
+            "
+          ></InputSearch>
+        </form>
 
-      <!-- ソートボタン -->
-      <BtnMenu
-        :label="sortLabel[lang][stateSort]"
-        color="primary"
-        variant="text"
-        prepend-icon="sort"
-        class-name="w-full"
-        :children="[
-          {
-            color: 'primary',
-            label: sortLabel[lang].order,
-            onClick: updateSortToOrder,
-          },
-          {
-            color: 'primary',
-            label: sortLabel[lang].koma,
-            onClick: updateSortToKoma,
-          },
-        ]"
-      />
+        <!-- ソートボタン -->
+        <BtnMenu
+          :label="sortLabel[lang][stateSort]"
+          color="primary"
+          variant="text"
+          prepend-icon="sort"
+          class-name="w-full"
+          :children="[
+            {
+              color: 'primary',
+              label: sortLabel[lang].order,
+              onClick: updateSortToOrder,
+            },
+            {
+              color: 'primary',
+              label: sortLabel[lang].koma,
+              onClick: updateSortToKoma,
+            },
+          ]"
+        />
 
-      <!-- フィルターボタン -->
-      <BtnBase
-        v-if="!isDesktop"
-        color="primary"
-        variant="text"
-        prepend-icon="filter"
-        class-name="w-full"
-        @click="showFilterModal"
-      >
-        {{ isJapanese ? '絞り込み' : 'Filter' }}
-      </BtnBase>
-    </div>
+        <!-- フィルターボタン -->
+        <BtnBase
+          v-if="!isDesktop"
+          color="primary"
+          variant="text"
+          prepend-icon="filter"
+          class-name="w-full"
+          @click="showFilterModal"
+        >
+          {{ isJapanese ? '絞り込み' : 'Filter' }}
+        </BtnBase>
+      </div>
 
+      <!-- 状態の表示スペース -->
+      <StatusDisplay :statusList="statusList"></StatusDisplay>
+
+      <!-- メインの一覧カード -->
+      <NCard>
+        <!-- お気に入り切り替えタブ -->
+        <NContainerFlex justify="between">
+          <NContainerFlex align-items="center" gap="2">
+            <TabsBase
+              v-model="stateFavorite"
+              name="stateFavorite"
+              :values="[false, true]"
+              :labels="
+                lang === 'ja'
+                  ? ['すべて', `お気に入り｜${numMyFavorites}件`]
+                  : ['Show All', `Show only favorites (${numMyFavorites})`]
+              "
+              color="success"
+            ></TabsBase>
+
+            <!-- お気に入りフィルターのインフォメーション -->
+            <InfoFavorite :lang="lang"></InfoFavorite>
+          </NContainerFlex>
+
+          <!-- フィルター後のリストの件数表示 -->
+          <p>
+            {{ lang === 'ja' ? '表示中' : 'Result' }}: {{ numExhibitorList }} /
+            {{ numRawExhibitorList }}{{ lang === 'ja' ? '件' : ' items' }}
+          </p>
+        </NContainerFlex>
+
+        <!-- 読み込み中 -->
+        <LoadingSpinner v-if="isLoading" :show="true" message="loading..."></LoadingSpinner>
+
+        <!-- 出展社の一覧リスト -->
+        <ul v-else-if="numExhibitorList" class="divide-y divide-gray-200">
+          <template v-for="(exhibitor, index) in exhibitorList" :key="exhibitor.id">
+            <ListHeading v-if="showHeading(index)">
+              {{ getHeading(index) }}
+            </ListHeading>
+            <ListItem
+              :id="exhibitor.id"
+              :koma="exhibitor.koma"
+              :name="exhibitor.name"
+              :contents="exhibitor.contents"
+              :color="
+                exhibitor.exhibition ? exhibitionsMap[exhibitor.exhibition]?.color : 'exhibition-a'
+              "
+              :is-favorite="includedFavorites(exhibitor.id)"
+              :favorite-method="switchFavorite"
+              @click="showModal(exhibitor)"
+            ></ListItem>
+          </template>
+        </ul>
+
+        <!-- フィルター後の件数が0件の場合の注意書き -->
+        <NotApplicable v-else :lang></NotApplicable>
+      </NCard>
+
+      <!-- モーダルウインドウ（出展社の詳細情報） -->
+      <ModalBase :visible :close-action="dismissModal">
+        <ExhibitorProfile
+          v-if="currentExhibitor"
+          v-bind="currentExhibitor"
+          :favoriteMethod="switchFavorite"
+          :is-favorite="includedFavorites(currentExhibitor.id)"
+        ></ExhibitorProfile>
+        <p v-else>情報がありません。</p>
+        <template #footer>
+          <BtnBase color="gray" variant="text" :onClick="dismissModal">Close</BtnBase>
+        </template>
+      </ModalBase>
+    </NContainer1col>
+
+    <!-- フィルターの詳細設定 -->
     <component
       :is="isDesktop ? SideBar : BottomSheet"
       :visible="visibleFilterModal"
       :onDismiss="dismissFilterModal"
     >
-      <NContainer1col gap="8" class="pb-16">
+      <NContainer1col gap="8">
         <NContainerFlex alignItems="center">
           <NIcon name="filter" size="sm"></NIcon>
-          <NText weight="bold">{{ isJapanese ? '絞り込み' : 'Filter' }}</NText>
+          <h3 class="text-base">{{ isJapanese ? '絞り込み' : 'Filter' }}</h3>
         </NContainerFlex>
         <NContainer1col gap="2">
           <NTitle lv="h4">{{ isJapanese ? '所在地' : 'Location' }}</NTitle>
@@ -177,80 +254,7 @@ const {
         </NContainer1col>
       </NContainer1col>
     </component>
-
-    <!-- 状態の表示スペース -->
-    <StatusDisplay :statusList="statusList"></StatusDisplay>
-
-    <!-- メインの一覧カード -->
-    <NCard>
-      <!-- お気に入り切り替えタブ -->
-      <NContainerFlex justify="between">
-        <NContainerFlex align-items="center" gap="2">
-          <TabsBase
-            v-model="stateFavorite"
-            name="stateFavorite"
-            :values="[false, true]"
-            :labels="
-              lang === 'ja'
-                ? ['すべて', `お気に入り｜${numMyFavorites}件`]
-                : ['Show All', `Show only favorites (${numMyFavorites})`]
-            "
-            color="success"
-          ></TabsBase>
-
-          <!-- お気に入りフィルターのインフォメーション -->
-          <InfoFavorite :lang="lang"></InfoFavorite>
-        </NContainerFlex>
-
-        <!-- フィルター後のリストの件数表示 -->
-        <p>
-          {{ lang === 'ja' ? '表示中' : 'Result' }}: {{ numExhibitorList }} /
-          {{ numRawExhibitorList }}{{ lang === 'ja' ? '件' : ' items' }}
-        </p>
-      </NContainerFlex>
-
-      <!-- 読み込み中 -->
-      <LoadingSpinner v-if="isLoading" :show="true" message="loading..."></LoadingSpinner>
-
-      <!-- 出展社の一覧リスト -->
-      <ul v-else-if="numExhibitorList" class="divide-y divide-gray-200">
-        <template v-for="(exhibitor, index) in exhibitorList" :key="exhibitor.id">
-          <ListHeading v-if="showHeading(index)">
-            {{ getHeading(index) }}
-          </ListHeading>
-          <ListItem
-            :id="exhibitor.id"
-            :koma="exhibitor.koma"
-            :name="exhibitor.name"
-            :contents="exhibitor.contents"
-            :color="
-              exhibitor.exhibition ? exhibitionsMap[exhibitor.exhibition]?.color : 'exhibition-a'
-            "
-            :is-favorite="includedFavorites(exhibitor.id)"
-            :favorite-method="switchFavorite"
-            @click="showModal(exhibitor)"
-          ></ListItem>
-        </template>
-      </ul>
-
-      <!-- フィルター後の件数が0件の場合の注意書き -->
-      <NotApplicable v-else :lang></NotApplicable>
-    </NCard>
-
-    <!-- モーダルウインドウ（出展社の詳細情報） -->
-    <ModalBase :visible :close-action="dismissModal">
-      <ExhibitorProfile
-        v-if="currentExhibitor"
-        v-bind="currentExhibitor"
-        :favoriteMethod="switchFavorite"
-        :is-favorite="includedFavorites(currentExhibitor.id)"
-      ></ExhibitorProfile>
-      <p v-else>情報がありません。</p>
-      <template #footer>
-        <BtnBase color="gray" variant="text" :onClick="dismissModal">Close</BtnBase>
-      </template>
-    </ModalBase>
-  </NContainer1col>
+  </div>
 </template>
 
 <style>
