@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useGenres } from '@/composables/useGenres'
 import { useLang } from '@/composables/useLang'
 import { useModal } from '@/composables/useModal'
+import { useScreen } from '@/composables/useScreen'
 import type { Exhibitor } from '@/types'
 
 import { useStatusDisplay } from './useStatusDisplay'
@@ -123,6 +124,10 @@ export const useExhibitorsPage = (props: ExhibitorsPageProps, confirmRemove: Con
     clearStateOverseas,
   })
 
+  // ブレークポイントによる切り替え
+  const { isAtLeast } = useScreen()
+  const isDesktop = isAtLeast('xl')
+
   return {
     // lang
     lang,
@@ -202,5 +207,8 @@ export const useExhibitorsPage = (props: ExhibitorsPageProps, confirmRemove: Con
 
     // status display
     statusList,
+
+    // screen
+    isDesktop,
   }
 }

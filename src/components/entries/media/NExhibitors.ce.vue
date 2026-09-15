@@ -3,6 +3,8 @@ import NCard from '@/components/entries/layouts/NCard.ce.vue'
 import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
+import NIcon from '@/components/entries/parts/NIcon.ce.vue'
+import NText from '@/components/entries/parts/NText.ce.vue'
 import NTitle from '@/components/entries/parts/NTitle.ce.vue'
 import BtnMenu from '@/components/features/BtnMenu.vue'
 import ExhibitorProfile from '@/components/features/exhibitors/ExhibitorProfile.vue'
@@ -11,10 +13,12 @@ import ListHeading from '@/components/features/exhibitors/ListHeading.vue'
 import ListItem from '@/components/features/exhibitors/ListItem.vue'
 import NotApplicable from '@/components/features/exhibitors/NotApplicable.vue'
 import StatusDisplay from '@/components/features/exhibitors/StatusDisplay.vue'
+import BottomSheet from '@/components/ui/BottomSheet.vue'
 import BtnBase from '@/components/ui/BtnBase.vue'
 import InputSearch from '@/components/ui/InputSearch.vue'
 import LoadingSpinner from '@/components/ui/LoadingSpinner.vue'
 import ModalBase from '@/components/ui/ModalBase.vue'
+import SideBar from '@/components/ui/SideBar.vue'
 import SwitchBase from '@/components/ui/SwitchBase.vue'
 import TabsBase from '@/components/ui/TabsBase.vue'
 import { useExhibitorsPage } from '@/composables/exhibitors/useExhibitorsPage'
@@ -67,15 +71,16 @@ const {
   updateGenreFlags,
   exhibitionOptions,
   statusList,
+  isDesktop,
 } = useExhibitorsPage(props, (message) => window.confirm(message))
 </script>
 
 <template>
   <NContainer1col>
     <!-- 検索ツールバー -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
       <!-- フォーム送信のデフォルト動作を無効化 -->
-      <form @submit.prevent class="col-span-2">
+      <form @submit.prevent class="md:col-span-3">
         <InputSearch
           v-model.trim="stateKeyword"
           :datalist="genreLists[lang]"
@@ -83,17 +88,6 @@ const {
           @update:model-value="stateKeyword ? updateStateSort('search') : updateStateSort('order')"
         ></InputSearch>
       </form>
-
-      <!-- フィルターボタン -->
-      <BtnBase
-        color="primary"
-        variant="text"
-        prepend-icon="filter"
-        class="w-full"
-        :onClick="showFilterModal"
-      >
-        {{ isJapanese ? '絞り込み' : 'Filter' }}
-      </BtnBase>
 
       <!-- ソートボタン -->
       <BtnMenu
@@ -116,56 +110,73 @@ const {
         ]"
       />
 
-      <!-- フィルターのモーダル -->
-      <ModalBase :visible="visibleFilterModal" :close-action="dismissFilterModal">
-        <NContainer1col gap="8">
-          <NContainer1col gap="2">
-            <NTitle lv="h4">{{ isJapanese ? '所在地' : 'Location' }}</NTitle>
-            <NContainerGrid cols="2" gap="2">
+      <!-- フィルターボタン -->
+      <BtnBase
+        v-if="!isDesktop"
+        color="primary"
+        variant="text"
+        prepend-icon="filter"
+        class-name="w-full"
+        @click="showFilterModal"
+      >
+        {{ isJapanese ? '絞り込み' : 'Filter' }}
+      </BtnBase>
+    </div>
+
+    <component
+      :is="isDesktop ? SideBar : BottomSheet"
+      :visible="visibleFilterModal"
+      :onDismiss="dismissFilterModal"
+    >
+      <NContainer1col gap="8" class="pb-16">
+        <NContainerFlex alignItems="center">
+          <NIcon name="filter" size="sm"></NIcon>
+          <NText weight="bold">{{ isJapanese ? '絞り込み' : 'Filter' }}</NText>
+        </NContainerFlex>
+        <NContainer1col gap="2">
+          <NTitle lv="h4">{{ isJapanese ? '所在地' : 'Location' }}</NTitle>
+
+          <NContainerGrid cols="2" gap="2">
+            <SwitchBase
+              :model-value="isOverseasActive"
+              :label="isJapanese ? '海外' : 'Exhibitors from outside Japan'"
+              @update:model-value="
+                (val) => (val ? addStateOverseas('overseas') : removeStateOverseas('overseas'))
+              "
+            ></SwitchBase>
+            <SwitchBase
+              :model-value="isDomesticActive"
+              :label="isJapanese ? '国内' : 'Japanese exhibitors'"
+              @update:model-value="
+                (val) => (val ? addStateOverseas('domestic') : removeStateOverseas('domestic'))
+              "
+            ></SwitchBase>
+          </NContainerGrid>
+        </NContainer1col>
+        <NContainer1col gap="2">
+          <NTitle lv="h4">{{ isJapanese ? '展示会・エリア' : 'Exhibition/Area' }}</NTitle>
+          <NContainer1col gap="2" v-if="genresMap">
+            <NContainer1col v-for="exhibition in exhibitionOptions" :key="exhibition.id" gap="0">
               <SwitchBase
-                :model-value="isOverseasActive"
-                :label="isJapanese ? '海外' : 'Exhibitors from outside Japan'"
-                @update:model-value="
-                  (val) => (val ? addStateOverseas('overseas') : removeStateOverseas('overseas'))
-                "
+                :model-value="exhibition.isOn.value"
+                :label="exhibition.label"
+                :color="exhibition.color"
+                label-class="font-bold"
+                @update:model-value="(val) => updateGenreFlags(exhibition.genres, val)"
               ></SwitchBase>
               <SwitchBase
-                :model-value="isDomesticActive"
-                :label="isJapanese ? '国内' : 'Japanese exhibitors'"
-                @update:model-value="
-                  (val) => (val ? addStateOverseas('domestic') : removeStateOverseas('domestic'))
-                "
+                v-for="genreID in exhibition.genres"
+                :key="genreID"
+                :model-value="isGenreOn(genreID)"
+                @update:model-value="(val) => setGenreOn(genreID, val)"
+                :label="genresMap[genreID]?.[isJapanese ? 'name' : 'nameEng'] ?? ''"
+                :color="exhibition.color"
               ></SwitchBase>
-            </NContainerGrid>
-          </NContainer1col>
-          <NContainer1col gap="2">
-            <NTitle lv="h4">{{ isJapanese ? '展示会・エリア' : 'Exhibition/Area' }}</NTitle>
-            <NContainerGrid cols="2" gap="2" v-if="genresMap">
-              <NContainer1col v-for="exhibition in exhibitionOptions" :key="exhibition.id" gap="0">
-                <SwitchBase
-                  :model-value="exhibition.isOn.value"
-                  :label="exhibition.label"
-                  :color="exhibition.color"
-                  label-class="font-bold"
-                  @update:model-value="(val) => updateGenreFlags(exhibition.genres, val)"
-                ></SwitchBase>
-                <SwitchBase
-                  v-for="genreID in exhibition.genres"
-                  :key="genreID"
-                  :model-value="isGenreOn(genreID)"
-                  @update:model-value="(val) => setGenreOn(genreID, val)"
-                  :label="genresMap[genreID]?.[isJapanese ? 'name' : 'nameEng'] ?? ''"
-                  :color="exhibition.color"
-                ></SwitchBase>
-              </NContainer1col>
-            </NContainerGrid>
+            </NContainer1col>
           </NContainer1col>
         </NContainer1col>
-        <template #footer>
-          <BtnBase color="gray" variant="text" :onClick="dismissFilterModal">Close</BtnBase>
-        </template>
-      </ModalBase>
-    </div>
+      </NContainer1col>
+    </component>
 
     <!-- 状態の表示スペース -->
     <StatusDisplay :statusList="statusList"></StatusDisplay>
