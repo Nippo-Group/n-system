@@ -18,11 +18,13 @@ export type BtnBaseProps = {
   onClick?: () => void
 }
 
-withDefaults(defineProps<BtnBaseProps>(), {
+const props = withDefaults(defineProps<BtnBaseProps>(), {
   type: 'button',
   disabled: false,
   variant: 'flat',
 })
+
+const isIcon = props.prependIcon || props.appendIcon
 </script>
 
 <template>
@@ -39,13 +41,17 @@ withDefaults(defineProps<BtnBaseProps>(), {
     <span
       class="inline-flex size-full items-center justify-stretch gap-1 p-2 hover:bg-blue-200/20 focus:bg-blue-200/20"
     >
-      <component v-if="prependIcon" :is="iconMap[prependIcon]" class="flex-none" />
-      <span class="grow px-2">
+      <span v-if="isIcon" class="flex-none size-5">
+        <component v-if="prependIcon" :is="iconMap[prependIcon]" />
+      </span>
+      <span class="flex-1 px-2">
         <slot>
           {{ label }}
         </slot>
       </span>
-      <component v-if="appendIcon" :is="iconMap[appendIcon]" class="flex-none" />
+      <span v-if="isIcon" class="flex-none size-5">
+        <component v-if="appendIcon" :is="iconMap[appendIcon]" />
+      </span>
     </span>
   </button>
 </template>
