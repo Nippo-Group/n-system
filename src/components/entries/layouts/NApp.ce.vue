@@ -3,6 +3,7 @@ import { ref, computed, onMounted } from 'vue'
 
 import LayoutDefault from '@/components/templates/LayoutDefault.vue'
 import LayoutFullScreen from '@/components/templates/LayoutFullScreen.vue'
+import LayoutWide from '@/components/templates/LayoutWide.vue'
 import ModalPageLoading from '@/components/ui/ModalPageLoading.vue'
 import TransitionFade from '@/components/ui/TransitionFade.vue'
 import { setBodyVisibility } from '@/utils'
@@ -20,6 +21,7 @@ const props = withDefaults(
 const layoutMap = {
   default: LayoutDefault,
   'full-screen': LayoutFullScreen,
+  wide: LayoutWide,
 } as const
 
 type Layout = keyof typeof layoutMap
