@@ -32,7 +32,16 @@ describe('convert.ts', () => {
       webSite: 'https://example.com',
       contents: '内容',
       contentsEng: 'Content',
-      sdgs: [1, 2, 3],
+      sns: [
+        {
+          type: 'YouTube',
+          url: 'https://www.youtube.com/c/eco-tarokun',
+        },
+        {
+          type: 'LINE',
+          url: 'https://page.line.me/@eco-tarokun',
+        },
+      ],
     }
 
     it('JsonExhibitorをExhibitorに変換（日本語）', () => {
@@ -48,7 +57,16 @@ describe('convert.ts', () => {
       expect(result.country).toBe('日本')
       expect(result.webSite).toBe('https://example.com')
       expect(result.contents).toBe('内容')
-      expect(result.sdgs).toEqual([1, 2, 3])
+      expect(result.sns).toEqual([
+        {
+          type: 'YouTube',
+          url: 'https://www.youtube.com/c/eco-tarokun',
+        },
+        {
+          type: 'LINE',
+          url: 'https://page.line.me/@eco-tarokun',
+        },
+      ])
     })
 
     it('JsonExhibitorをExhibitorに変換（英語）', () => {
@@ -79,7 +97,7 @@ describe('convert.ts', () => {
         webSite: 'https://example.com',
         contents: '内容',
         contentsEng: 'Content',
-        sdgs: [],
+        sns: [],
       },
       {
         id: '',
@@ -96,7 +114,7 @@ describe('convert.ts', () => {
         webSite: '',
         contents: '',
         contentsEng: '',
-        sdgs: [],
+        sns: [],
       },
     ]
 

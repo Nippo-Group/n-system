@@ -18,7 +18,7 @@ const mockExhibitors: Exhibitors = [
     country: 'Japan',
     webSite: '',
     contents: 'Some content',
-    sdgs: [],
+    sns: [],
   },
   {
     id: '2',
@@ -33,7 +33,7 @@ const mockExhibitors: Exhibitors = [
     country: 'Japan',
     webSite: '',
     contents: 'Other content',
-    sdgs: [],
+    sns: [],
   },
 ]
 

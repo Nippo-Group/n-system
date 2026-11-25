@@ -25,7 +25,7 @@ export const applyExhibitor = (value: JsonExhibitor, lang: Lang): Exhibitor => {
     country: isJapanese ? value.country : value.countryEng,
     webSite: value.webSite,
     contents: isJapanese ? value.contents : value.contentsEng,
-    sdgs: value.sdgs,
+    sns: value.sns,
   }
 }
 

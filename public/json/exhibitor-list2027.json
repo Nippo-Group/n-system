@@ -1,0 +1,191 @@
+[
+  {
+    "id": "1",
+    "koma": "A123",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": false,
+    "countryEng": null,
+    "country": null,
+    "name": "テスト",
+    "nameEng": "テスト",
+    "order": "テスト",
+    "orderEng": "テスト",
+    "webSite": null,
+    "contents": "テスト",
+    "contentsEng": null,
+    "sns": []
+  },
+  {
+    "id": "2",
+    "koma": "M500",
+    "genre": "M",
+    "exhibition": "nexpo",
+    "overseas": false,
+    "countryEng": null,
+    "country": null,
+    "name": "日報マグナム 株式会社",
+    "nameEng": "NIPPO",
+    "order": "ニッホウマクナム",
+    "orderEng": "NIPPO",
+    "webSite": "https://kasoudesign.com/knowledge/sns-logo/",
+    "contents": "マグナム",
+    "contentsEng": null,
+    "sns": [
+      {
+        "type": "YouTube",
+        "url": "https://www.youtube.com/c/eco-tarokun"
+      },
+      {
+        "type": "LINE",
+        "url": "https://page.line.me/@eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "koma": "A000",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": false,
+    "countryEng": null,
+    "country": null,
+    "name": "テスト商事",
+    "nameEng": "Testsyoji Co.,Ltd.",
+    "order": "テストショウシ",
+    "orderEng": "TESTSYOJICOLTD",
+    "webSite": "https://www.n-expo.jp/",
+    "contents": "展示会PR",
+    "contentsEng": "environmental events PR.",
+    "sns": [
+      {
+        "type": "X",
+        "url": "https://x.com/nippo_kankyo"
+      },
+      {
+        "type": "TikTok",
+        "url": "https://www.tiktok.com/@eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "1",
+    "koma": "A000",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": true,
+    "countryEng": "Japan",
+    "country": "日本",
+    "name": "Test Co.,Ltd.",
+    "nameEng": null,
+    "order": "TEST",
+    "orderEng": null,
+    "webSite": "https://www.n-expo.jp/",
+    "contents": "再資源化・廃棄物処理",
+    "contentsEng": "Waste Recycling",
+    "sns": [
+      {
+        "type": "X",
+        "url": "https://x.com/nippo_kankyo"
+      },
+      {
+        "type": "Facebook",
+        "url": "https://www.facebook.com/nippo.biz/"
+      },
+      {
+        "type": "LINE",
+        "url": "https://page.line.me/@eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "koma": "A000",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": false,
+    "countryEng": null,
+    "country": null,
+    "name": "テスト商事 株式会社",
+    "nameEng": "Testsyoji Co.,Ltd.",
+    "order": "テストショウシ",
+    "orderEng": "TESTSYOJICOLTD",
+    "webSite": "https://www.n-expo.jp/",
+    "contents": "週刊「循環経済新聞」PR",
+    "contentsEng": "Sanpai times",
+    "sns": [
+      {
+        "type": "X",
+        "url": "https://x.com/nippo_kankyo"
+      },
+      {
+        "type": "Facebook",
+        "url": "https://www.facebook.com/nippo.biz/"
+      },
+      {
+        "type": "LinkedIn",
+        "url": "https://www.linkedin.com/company/eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "koma": "A000",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": false,
+    "countryEng": null,
+    "country": null,
+    "name": "日報ビジネス 株式会社",
+    "nameEng": "Nippo Business Co., Ltd.",
+    "order": "ニッホウヒシネス",
+    "orderEng": "NIPPOBUSINESSCOLTD",
+    "webSite": "https://www.nippo.co.jp/",
+    "contents": "選別ロポット",
+    "contentsEng": "aaa",
+    "sns": [
+      {
+        "type": "X",
+        "url": "https://x.com/nippo_kankyo"
+      },
+      {
+        "type": "Facebook",
+        "url": "https://www.facebook.com/nippo.biz/"
+      },
+      {
+        "type": "LINE",
+        "url": "https://page.line.me/@eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "koma": "A000",
+    "genre": "A",
+    "exhibition": "nexpo",
+    "overseas": true,
+    "countryEng": "India",
+    "country": "インド共和国",
+    "name": "日報ビジネス 株式会社",
+    "nameEng": "Nippo Business Co., Ltd.",
+    "order": "ニッホウヒシネス",
+    "orderEng": "NIPPOBUSINESSCOLTD",
+    "webSite": "https://www.nippo.co.jp/",
+    "contents": "選別ロボット",
+    "contentsEng": "Amazing!",
+    "sns": [
+      {
+        "type": "YouTube",
+        "url": "https://www.youtube.com/c/eco-tarokun"
+      },
+      {
+        "type": "Instagram",
+        "url": "https://www.instagram.com/eco-tarokun"
+      },
+      {
+        "type": "TikTok",
+        "url": "https://www.tiktok.com/@eco-tarokun"
+      }
+    ]
+  }
+]

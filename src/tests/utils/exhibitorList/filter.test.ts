@@ -18,7 +18,7 @@ describe('filter.ts', () => {
       country: 'Japan',
       webSite: '',
       contents: '',
-      sdgs: [],
+      sns: [],
     },
     {
       id: '2',
@@ -33,7 +33,7 @@ describe('filter.ts', () => {
       country: 'USA',
       webSite: '',
       contents: '',
-      sdgs: [],
+      sns: [],
     },
     {
       id: '3',
@@ -48,7 +48,7 @@ describe('filter.ts', () => {
       country: 'Japan',
       webSite: '',
       contents: '',
-      sdgs: [],
+      sns: [],
     },
   ]
 

@@ -54,7 +54,7 @@ describe('useExhibitorData', () => {
         country: 'Japan',
         webSite: '',
         contents: 'Some content',
-        sdgs: [],
+        sns: [],
       },
     ] satisfies Exhibitors
     const mockConverted = [

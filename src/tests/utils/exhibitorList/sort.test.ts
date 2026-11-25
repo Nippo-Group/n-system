@@ -18,7 +18,7 @@ describe('sort.ts', () => {
       country: 'Japan',
       webSite: '',
       contents: '',
-      sdgs: [],
+      sns: [],
     },
     {
       id: '2',
@@ -33,7 +33,7 @@ describe('sort.ts', () => {
       country: 'USA',
       webSite: '',
       contents: '',
-      sdgs: [],
+      sns: [],
     },
   ]
 

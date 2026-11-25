@@ -17,7 +17,16 @@ const mockExhibitor: Exhibitor = {
   country: 'Japan',
   webSite: 'http://example.com',
   contents: 'Some content',
-  sdgs: [1, 2],
+  sns: [
+    {
+      type: 'YouTube',
+      url: 'https://www.youtube.com/c/eco-tarokun',
+    },
+    {
+      type: 'LINE',
+      url: 'https://page.line.me/@eco-tarokun',
+    },
+  ],
 }
 
 const mockExhibitionsMap = ref<Record<string, Exhibition>>({
@@ -48,7 +57,16 @@ describe('useExhibitorProfile', () => {
       genre: 'Genre 1',
       webSite: 'http://example.com',
       contents: 'Some content',
-      sdgs: [1, 2],
+      sns: [
+        {
+          type: 'YouTube',
+          url: 'https://www.youtube.com/c/eco-tarokun',
+        },
+        {
+          type: 'LINE',
+          url: 'https://page.line.me/@eco-tarokun',
+        },
+      ],
       color: 'primary',
     })
   })

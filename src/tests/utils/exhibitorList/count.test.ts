@@ -23,7 +23,7 @@ describe('count.ts', () => {
           country: 'Japan',
           webSite: '',
           contents: '',
-          sdgs: [],
+          sns: [],
         },
       ]
       expect(countExhibitors(list)).toBe(1)

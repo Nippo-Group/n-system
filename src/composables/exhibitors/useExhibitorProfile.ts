@@ -58,7 +58,7 @@ export const useExhibitorProfile = (exhibitionsMap: Ref<Record<string, Exhibitio
       genre: exhibitor.genreName,
       webSite: exhibitor.webSite,
       contents: exhibitor.contents,
-      sdgs: exhibitor.sdgs,
+      sns: exhibitor.sns,
       color: getExhibitionColor(exhibitionID),
     }
   }

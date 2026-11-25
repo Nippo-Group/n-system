@@ -2,10 +2,9 @@
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NChip from '@/components/entries/parts/NChip.ce.vue'
 import NLink from '@/components/entries/parts/NLink.ce.vue'
-import SDGsIcons from '@/components/features/SDGsIcons.vue'
 import MarkupText from '@/components/ui/MarkupText.vue'
 import TooltipBookmark from '@/components/ui/TooltipBookmark.vue'
-import type { Lang, SDGs, Color } from '@/types'
+import type { Lang, SNS, Color } from '@/types'
 
 export type ExhibitorProfileProps = {
   lang: Lang
@@ -21,7 +20,7 @@ export type ExhibitorProfileProps = {
   genre?: string
   webSite?: string
   contents?: string
-  sdgs?: SDGs
+  sns?: SNS[]
   color?: Color
 }
 
@@ -32,13 +31,13 @@ const texts = {
     cat: 'カテゴリー',
     location: '所在地',
     website: 'ウェブサイト',
-    sdgs: 'SDGsの取り組み',
+    sns: 'SNS',
   },
   en: {
     cat: 'Categories',
     location: 'Location',
     website: 'Website',
-    sdgs: 'SDGs',
+    sns: 'SNS',
   },
 }
 </script>
@@ -87,12 +86,12 @@ const texts = {
         </dd>
       </div>
       <div
-        v-if="sdgs && sdgs.length > 0"
+        v-if="sns && sns.length > 0"
         class="grid grid-cols-1 gap-2 py-2 sm:grid-cols-4 md:grid-cols-6"
       >
-        <dt class="font-bold">{{ texts[lang].sdgs }}</dt>
-        <dd class="sm:col-span-3 md:col-span-5">
-          <SDGsIcons :numbers="sdgs as SDGs"></SDGsIcons>
+        <dt class="font-bold">{{ texts[lang].sns }}</dt>
+        <dd v-for="item in sns" :key="item.url" class="sm:col-span-3 md:col-span-5">
+          <p>{{ item.type }}: <NLink :href="item.url" type="external"></NLink></p>
         </dd>
       </div>
     </dl>

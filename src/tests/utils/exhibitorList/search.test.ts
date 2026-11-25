@@ -18,7 +18,7 @@ describe('search.ts', () => {
       country: 'Japan',
       webSite: '',
       contents: 'Some content',
-      sdgs: [],
+      sns: [],
     },
     {
       id: '2',
@@ -33,7 +33,7 @@ describe('search.ts', () => {
       country: 'USA',
       webSite: '',
       contents: 'Other content',
-      sdgs: [],
+      sns: [],
     },
   ]
 

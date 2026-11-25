@@ -1,14 +1,11 @@
 import type { ExhibitionID, GenreID } from './genre'
-import type { SDGsNum } from './sdgs'
+import type { SNS } from './sns'
 
 // 出展社UUID
 export type ExhibitorID = string
 
 // お気に入り登録配列の形式
 export type Favorites = ExhibitorID[]
-
-// SDGsの形式
-export type SDGs = SDGsNum[]
 
 // 出展社情報の形式
 export type Exhibitor = {
@@ -24,7 +21,7 @@ export type Exhibitor = {
   exhibition?: ExhibitionID
   webSite?: string
   contents?: string
-  sdgs?: SDGs
+  sns?: SNS[]
 }
 // 出展社情報一覧
 export type Exhibitors = Exhibitor[]
@@ -45,7 +42,7 @@ export type JsonExhibitor = {
   webSite: string
   contents: string
   contentsEng: string
-  sdgs: SDGs
+  sns: SNS[]
 }
 
 // ソートの条件（ソート用文字列・小間番号・検索の一致順）
