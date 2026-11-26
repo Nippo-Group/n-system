@@ -1,57 +1,10 @@
 import { describe, it, expect } from 'vitest'
 
-import type { Exhibitors } from '@/types'
 import { filterByFavorites, filterByGenres, filterByOverseas } from '@/utils/exhibitorList/'
 
-describe('filter.ts', () => {
-  const mockExhibitors: Exhibitors = [
-    {
-      id: '1',
-      name: 'Company A',
-      subName: '',
-      order: 'A',
-      koma: 'A-1',
-      exhibition: 'exhibition1',
-      genre: 'genre1',
-      genreName: undefined,
-      overseas: false,
-      country: 'Japan',
-      webSite: '',
-      contents: '',
-      sns: [],
-    },
-    {
-      id: '2',
-      name: 'Company B',
-      subName: '',
-      order: 'B',
-      koma: 'B-1',
-      exhibition: 'exhibition1',
-      genre: 'genre2',
-      genreName: undefined,
-      overseas: true,
-      country: 'USA',
-      webSite: '',
-      contents: '',
-      sns: [],
-    },
-    {
-      id: '3',
-      name: 'Company C',
-      subName: '',
-      order: 'C',
-      koma: 'C-1',
-      exhibition: 'exhibition1',
-      genre: 'genre1',
-      genreName: undefined,
-      overseas: false,
-      country: 'Japan',
-      webSite: '',
-      contents: '',
-      sns: [],
-    },
-  ]
+import { mockExhibitors } from './mockData'
 
+describe('filter.ts', () => {
   describe('filterByFavorites', () => {
     it('出展社リストのフィルター（お気に入り）', () => {
       const result = filterByFavorites(mockExhibitors, [])

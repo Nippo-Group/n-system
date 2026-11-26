@@ -1,42 +1,10 @@
 import { describe, it, expect } from 'vitest'
 
-import type { Exhibitors } from '@/types'
 import { sortExhibitorList } from '@/utils/exhibitorList/'
 
-describe('sort.ts', () => {
-  const mockExhibitors: Exhibitors = [
-    {
-      id: '1',
-      name: 'Company A',
-      subName: '',
-      order: 'B',
-      koma: 'B-1',
-      exhibition: 'exhibition1',
-      genre: 'genre1',
-      genreName: undefined,
-      overseas: false,
-      country: 'Japan',
-      webSite: '',
-      contents: '',
-      sns: [],
-    },
-    {
-      id: '2',
-      name: 'Company B',
-      subName: '',
-      order: 'A',
-      koma: 'A-1',
-      exhibition: 'exhibition1',
-      genre: 'genre2',
-      genreName: undefined,
-      overseas: false,
-      country: 'USA',
-      webSite: '',
-      contents: '',
-      sns: [],
-    },
-  ]
+import { mockExhibitors } from './mockData'
 
+describe('sort.ts', () => {
   describe('sortExhibitorList', () => {
     it('ソート条件が関連順の場合はリストをそのまま返す', () => {
       const result = sortExhibitorList(mockExhibitors, 'search')

@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 
-import type { JsonExhibitor } from '@/types'
 import { applyExhibitor, convertJSONToExhibitorList, toBoothNumber } from '@/utils/exhibitorList/'
+
+import { createMockJsonExhibitor } from './mockData'
 
 describe('convert.ts', () => {
   describe('toBoothNumber', () => {
@@ -17,32 +18,7 @@ describe('convert.ts', () => {
   })
 
   describe('applyExhibitor', () => {
-    const mockJsonExhibitor: JsonExhibitor = {
-      id: '1',
-      name: 'テスト会社',
-      nameEng: 'Test Company',
-      order: 'テスト',
-      orderEng: 'Test',
-      koma: '外-1',
-      exhibition: 'exhibition1',
-      genre: 'genre1',
-      overseas: false,
-      country: '日本',
-      countryEng: 'Japan',
-      webSite: 'https://example.com',
-      contents: '内容',
-      contentsEng: 'Content',
-      sns: [
-        {
-          type: 'YouTube',
-          url: 'https://www.youtube.com/c/eco-tarokun',
-        },
-        {
-          type: 'LINE',
-          url: 'https://page.line.me/@eco-tarokun',
-        },
-      ],
-    }
+    const mockJsonExhibitor = createMockJsonExhibitor()
 
     it('JsonExhibitorをExhibitorに変換（日本語）', () => {
       const result = applyExhibitor(mockJsonExhibitor, 'ja')
@@ -81,41 +57,22 @@ describe('convert.ts', () => {
   })
 
   describe('convertJSONToExhibitorList', () => {
-    const mockJsonData: JsonExhibitor[] = [
-      {
-        id: '1',
-        name: 'テスト会社',
-        nameEng: 'Test Company',
-        order: 'テスト',
-        orderEng: 'Test',
-        koma: 'A-1',
-        exhibition: 'exhibition1',
-        genre: 'genre1',
-        overseas: false,
-        country: '日本',
-        countryEng: 'Japan',
-        webSite: 'https://example.com',
-        contents: '内容',
-        contentsEng: 'Content',
-        sns: [],
-      },
-      {
+    const mockJsonData = [
+      createMockJsonExhibitor({ koma: 'A-1', sns: [] }),
+      createMockJsonExhibitor({
         id: '',
         name: '',
         nameEng: '',
         order: '',
         orderEng: '',
         koma: '',
-        exhibition: 'exhibition1',
-        genre: 'genre1',
-        overseas: false,
         country: '',
         countryEng: '',
         webSite: '',
         contents: '',
         contentsEng: '',
         sns: [],
-      },
+      }),
     ]
 
     it('JSONの出展社リストを変換。必須項目のないものは除外される', () => {
