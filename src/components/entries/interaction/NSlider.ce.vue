@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 
 import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NIcon from '@/components/entries/parts/NIcon.ce.vue'
-import ModalWarpper from '@/components/ui/ModalWarpper.vue'
+import ModalWrapper from '@/components/ui/ModalWrapper.vue'
 import { useModal } from '@/composables/useModal'
 import { Swiper, SwiperSlide, defaultSwiperOptions } from '@/lib/swiper'
 
@@ -167,12 +167,12 @@ const dismissImage = () => {
         <NIcon name="play" size="sm"></NIcon>
       </button>
     </div>
-    <ModalWarpper :visible="visible" :close-action="dismissImage">
+    <ModalWrapper :visible="visible" :close-action="dismissImage">
       <NContainer1col v-if="selectedIndex !== undefined" aline="center">
         <img :src="props.items[selectedIndex].src" :alt="props.items[selectedIndex].alt" />
         <p class="bg-gray-800 text-white px-1">{{ props.items[selectedIndex].alt }}</p>
       </NContainer1col>
-    </ModalWarpper>
+    </ModalWrapper>
   </div>
 </template>
 

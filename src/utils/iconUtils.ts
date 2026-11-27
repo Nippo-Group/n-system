@@ -18,6 +18,7 @@ import IconDownload from '@/components/icons/IconDownload.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconFilter from '@/components/icons/IconFilter.vue'
 import IconInfo from '@/components/icons/IconInfo.vue'
+import IconLink from '@/components/icons/IconLink.vue'
 import IconMail from '@/components/icons/IconMail.vue'
 import IconMenu from '@/components/icons/IconMenu.vue'
 import IconOpenInNew from '@/components/icons/IconOpenInNew.vue'
@@ -52,6 +53,7 @@ export const iconMap = {
   fax: IconFax,
   filter: IconFilter,
   info: IconInfo,
+  link: IconLink,
   mail: IconMail,
   menu: IconMenu,
   'open-in-new': IconOpenInNew,

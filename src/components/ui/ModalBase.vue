@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import NCard from '@/components/entries/layouts/NCard.ce.vue'
-import ModalWarpper from '@/components/ui/ModalWarpper.vue'
+import ModalWrapper from '@/components/ui/ModalWrapper.vue'
 
 defineProps<{
   visible: boolean
@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <ModalWarpper :visible :close-action>
+  <ModalWrapper :visible :close-action>
     <NCard class="max-h-full min-w-[60%] max-w-full">
       <header>
         <slot name="header" />
@@ -21,5 +21,5 @@ defineProps<{
         <slot name="footer" />
       </footer>
     </NCard>
-  </ModalWarpper>
+  </ModalWrapper>
 </template>

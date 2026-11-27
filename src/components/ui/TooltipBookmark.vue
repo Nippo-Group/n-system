@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
 import { textColorMap } from '@/styles'
 import type { Color } from '@/types'
@@ -22,29 +22,20 @@ const defaultClass = ['text-gray-300']
 const classState = computed(() => {
   return props.active ? avtiveClass : defaultClass
 })
-
-// アニメーション
-const isAnimating = ref<boolean>(false)
-const handleClick = () => {
-  if (isAnimating.value) return
-  isAnimating.value = true
-  setTimeout(() => {
-    isAnimating.value = false
-  }, 300) // アニメーションの継続時間に合わせる
-}
 </script>
 
 <template>
   <button
     type="button"
-    class="flex size-8 items-center justify-center rounded-full bg-slate-50 hover:bg-slate-200"
+    class="flex items-center rounded-full bg-slate-50 hover:bg-slate-200 p-2"
     :class="classState"
-    @click="handleClick"
   >
-    <component
-      :is="iconMap['bookmark']"
-      class="inline size-6"
-      :class="{ 'animate-ping': isAnimating }"
-    />
+    <component :is="iconMap['bookmark']" class="inline size-4 sm:size-6" />
+    <span
+      class="overflow-hidden whitespace-nowrap text-xs sm:text-sm tracking-tight transition-[max-width,opacity] duration-200 ease-in-out"
+      :class="active ? 'max-w-24 opacity-100' : 'max-w-0 opacity-0'"
+    >
+      お気に入り
+    </span>
   </button>
 </template>

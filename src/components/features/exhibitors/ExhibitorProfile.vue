@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NChip from '@/components/entries/parts/NChip.ce.vue'
+import NIcon from '@/components/entries/parts/NIcon.ce.vue'
 import NLink from '@/components/entries/parts/NLink.ce.vue'
+import SnsList from '@/components/features/SnsList.vue'
 import MarkupText from '@/components/ui/MarkupText.vue'
 import TooltipBookmark from '@/components/ui/TooltipBookmark.vue'
 import type { Lang, SNS, Color } from '@/types'
@@ -43,57 +46,61 @@ const texts = {
 </script>
 
 <template>
-  <article class="flex max-w-5xl flex-col gap-4">
-    <header class="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center">
-      <NContainerFlex wrap="nowrap" items="center" justify="between">
+  <article class="rounded bg-white overflow-y-auto overflow-x-hidden w-full md:w-200 max-h-screen">
+    <!-- ヘッダー -->
+    <header class="p-2">
+      <NContainerFlex items="center">
         <NChip :color="color || 'exhibition-a'" v-if="koma">{{ koma }}</NChip>
+        <span>{{ exhibition }}</span>
+        <span>|</span>
+        <span>{{ genre }}</span>
+      </NContainerFlex>
+    </header>
+
+    <hr />
+
+    <!-- メイン -->
+    <NContainer1col gap="12" class="py-4 px-8">
+      <!-- 組織名 -->
+      <NContainerFlex wrap="nowrap" items="center" justify="between">
+        <div>
+          <h1 class="break-all text-xl md:text-3xl">
+            <MarkupText :content="name"></MarkupText>
+          </h1>
+          <MarkupText v-if="subName" :content="subName" class="text-sm"></MarkupText>
+        </div>
         <TooltipBookmark
           :active="isFavorite"
           color="success"
-          class="sm:hidden"
           @click.stop="favoriteMethod(id)"
         ></TooltipBookmark>
       </NContainerFlex>
-      <div>
-        <h1 class="break-all text-xl md:text-3xl">
-          <MarkupText :content="name"></MarkupText>
-        </h1>
-        <MarkupText v-if="subName" :content="subName"></MarkupText>
+
+      <!-- 説明文 -->
+      <MarkupText v-if="contents" :content="contents" class="break-all tracking-widest leading-8">
+      </MarkupText>
+
+      <!-- 補足情報の表 -->
+      <div class="md:grid md:grid-cols-3 md:gap-2">
+        <div v-if="overseas" class="p-4 border border-gray-200 rounded">
+          <p class="font-bold">{{ texts[lang].location }}</p>
+          <p>{{ country }}</p>
+        </div>
       </div>
-      <TooltipBookmark
-        :active="isFavorite"
-        color="success"
-        class="hidden sm:inline-block"
-        @click.stop="favoriteMethod(id)"
-      ></TooltipBookmark>
-    </header>
-    <MarkupText v-if="contents" :content="contents" class="break-all bg-gray-100 p-3"> </MarkupText>
-    <dl class="divide-y divide-gray-200">
-      <div class="grid grid-cols-1 gap-2 py-2 sm:grid-cols-4 md:grid-cols-6">
-        <dt class="font-bold">{{ exhibition }}</dt>
-        <dd class="sm:col-span-3 md:col-span-5">{{ genre }}</dd>
-      </div>
-      <div v-if="overseas" class="grid grid-cols-1 gap-2 py-2 sm:grid-cols-4 md:grid-cols-6">
-        <dt class="font-bold">{{ texts[lang].location }}</dt>
-        <dd class="sm:col-span-3 md:col-span-5">
-          {{ country }}
-        </dd>
-      </div>
-      <div v-if="webSite" class="grid grid-cols-1 gap-2 py-2 sm:grid-cols-4 md:grid-cols-6">
-        <dt class="font-bold">{{ texts[lang].website }}</dt>
-        <dd class="sm:col-span-3 md:col-span-5">
-          <NLink :href="webSite" type="external" text-aligned>{{ webSite }}</NLink>
-        </dd>
-      </div>
-      <div
-        v-if="sns && sns.length > 0"
-        class="grid grid-cols-1 gap-2 py-2 sm:grid-cols-4 md:grid-cols-6"
-      >
-        <dt class="font-bold">{{ texts[lang].sns }}</dt>
-        <dd v-for="item in sns" :key="item.url" class="sm:col-span-3 md:col-span-5">
-          <p>{{ item.type }}: <NLink :href="item.url" type="external"></NLink></p>
-        </dd>
-      </div>
-    </dl>
+    </NContainer1col>
+
+    <!-- フッター -->
+    <footer class="bg-gray-200 py-2 px-8">
+      <NContainerFlex wrap="nowrap" items="center" justify="between" spDirectionCol>
+        <!-- ウェブサイト -->
+        <NContainerFlex v-if="webSite" align-items="center" gap="2">
+          <NIcon name="link" size="sm"></NIcon>
+          <NLink :href="webSite" type="external" text-aligned>ウェブサイトをひらく</NLink>
+        </NContainerFlex>
+
+        <!-- SNS -->
+        <SnsList v-if="sns" :items="sns"></SnsList>
+      </NContainerFlex>
+    </footer>
   </article>
 </template>

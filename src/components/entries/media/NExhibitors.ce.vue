@@ -16,7 +16,7 @@ import BottomSheet from '@/components/ui/BottomSheet.vue'
 import BtnBase from '@/components/ui/BtnBase.vue'
 import InputSearch from '@/components/ui/InputSearch.vue'
 import LoadingSpinner from '@/components/ui/LoadingSpinner.vue'
-import ModalBase from '@/components/ui/ModalBase.vue'
+import ModalWrapper from '@/components/ui/ModalWrapper.vue'
 import SideBar from '@/components/ui/SideBar.vue'
 import SwitchBase from '@/components/ui/SwitchBase.vue'
 import TabsBase from '@/components/ui/TabsBase.vue'
@@ -129,7 +129,7 @@ const {
       <StatusDisplay :statusList="statusList"></StatusDisplay>
 
       <!-- メインの一覧カード -->
-      <NCard>
+      <NCard class="overflow-x-hidden">
         <!-- お気に入り切り替えタブ -->
         <NContainerFlex justify="between">
           <NContainerFlex align-items="center" gap="2">
@@ -185,18 +185,14 @@ const {
       </NCard>
 
       <!-- モーダルウインドウ（出展社の詳細情報） -->
-      <ModalBase :visible :close-action="dismissModal">
+      <ModalWrapper :visible :close-action="dismissModal">
         <ExhibitorProfile
           v-if="currentExhibitor"
           v-bind="currentExhibitor"
           :favoriteMethod="switchFavorite"
           :is-favorite="includedFavorites(currentExhibitor.id)"
         ></ExhibitorProfile>
-        <p v-else>情報がありません。</p>
-        <template #footer>
-          <BtnBase color="gray" variant="text" :onClick="dismissModal">Close</BtnBase>
-        </template>
-      </ModalBase>
+      </ModalWrapper>
     </NContainer1col>
 
     <!-- フィルターの詳細設定 -->

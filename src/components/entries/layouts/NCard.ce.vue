@@ -5,12 +5,14 @@ import type { Color } from '@/types'
 
 withDefaults(
   defineProps<{
+    as?: string
     heightFull?: boolean
     variant?: Variant
     color?: Color
     gap?: Gap
   }>(),
   {
+    as: 'div',
     variant: 'text',
     color: 'white',
     gap: '4',
@@ -19,7 +21,8 @@ withDefaults(
 </script>
 
 <template>
-  <div
+  <component
+    :is="as"
     :class="
       cn(
         'flex flex-col rounded border-2 px-3 py-2 md:px-6 md:py-4 overflow-y-auto',
@@ -31,7 +34,7 @@ withDefaults(
     "
   >
     <slot />
-  </div>
+  </component>
 </template>
 
 <style>

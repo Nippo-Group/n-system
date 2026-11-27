@@ -18,18 +18,23 @@ defineProps<{
 <template>
   <li>
     <div
-      class="grid cursor-pointer grid-cols-5 items-center gap-4 py-3 hover:bg-slate-100 focus:bg-slate-100 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-12"
+      class="grid grid-cols-12 cursor-pointer items-center py-3 hover:bg-slate-100 focus:bg-slate-100"
     >
-      <div class="text-center">
+      <!-- 1カラム目 -->
+      <div class="order-1 col-span-6 sm:col-span-2 sm:text-center">
         <NChip :color="color || 'exhibition-a'">
           {{ koma }}
         </NChip>
       </div>
-      <div class="col-span-3 sm:col-span-5 md:col-span-7 lg:col-span-10">
+
+      <!-- 2カラム目 -->
+      <div class="order-3 sm:order-2 col-span-12 sm:col-span-8">
         <MarkupText :content="name" class="font-bold"></MarkupText>
         <MarkupText v-if="contents" :content="contents" class="truncate text-gray-400"></MarkupText>
       </div>
-      <div class="text-center">
+
+      <!-- 3カラム目 -->
+      <div class="order-2 sm:order-3 col-span-6 sm:col-span-2 flex justify-end">
         <TooltipBookmark
           :active="isFavorite"
           color="success"
