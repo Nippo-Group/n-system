@@ -2,25 +2,56 @@
 /**
  * 主催会社（日報ビジネス）の連絡先やSNSリンクを表示するコンポーネント
  */
+import { computed } from 'vue'
+
 import LogoNippo from '@/assets/images/logo-nippo.png'
 import NContainer1col from '@/components/entries/layouts/NContainer1col.ce.vue'
 import NContainerFlex from '@/components/entries/layouts/NContainerFlex.ce.vue'
 import NContainerGrid from '@/components/entries/layouts/NContainerGrid.ce.vue'
-import NSnsList, { type NSnsListProps } from '@/components/entries/media/NSnsList.ce.vue'
 import NImageBanner from '@/components/entries/parts/NImageBanner.ce.vue'
+import SnsList from '@/components/features/SnsList.vue'
 import IconCall from '@/components/icons/IconCall.vue'
 import IconFax from '@/components/icons/IconFax.vue'
 import IconMail from '@/components/icons/IconMail.vue'
+import type { SNS } from '@/types'
 
-defineProps<
-  {
-    email?: string
-    tokyoTel?: string
-    tokyoFax?: string
-    osakaTel?: string
-    osakaFax?: string
-  } & NSnsListProps
->()
+const props = defineProps<{
+  email?: string
+  tokyoTel?: string
+  tokyoFax?: string
+  osakaTel?: string
+  osakaFax?: string
+  x?: string
+  facebook?: string
+  line?: string
+}>()
+
+const sns = computed<SNS[]>(() => {
+  const list: SNS[] = []
+
+  if (props.x) {
+    list.push({
+      type: 'X',
+      url: props.x,
+    })
+  }
+
+  if (props.facebook) {
+    list.push({
+      type: 'Facebook',
+      url: props.facebook,
+    })
+  }
+
+  if (props.line) {
+    list.push({
+      type: 'LINE',
+      url: props.line,
+    })
+  }
+
+  return list
+})
 </script>
 
 <template>
@@ -36,7 +67,7 @@ defineProps<
     <NContainerGrid cols="3">
       <NContainer1col>
         <NContainerFlex gap="0.5" v-if="email"> <IconMail />Email {{ email }} </NContainerFlex>
-        <NSnsList :x="x" :facebook="facebook" :line="line"></NSnsList>
+        <SnsList :items="sns"></SnsList>
       </NContainer1col>
       <div>
         <p class="text-xl font-bold">東京</p>
