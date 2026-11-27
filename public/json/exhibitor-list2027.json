@@ -69,7 +69,7 @@
     ]
   },
   {
-    "id": "1",
+    "id": "4",
     "koma": "A000",
     "genre": "A",
     "exhibition": "nexpo",
@@ -99,7 +99,7 @@
     ]
   },
   {
-    "id": "4",
+    "id": "5",
     "koma": "A000",
     "genre": "A",
     "exhibition": "nexpo",
@@ -129,7 +129,7 @@
     ]
   },
   {
-    "id": "5",
+    "id": "6",
     "koma": "A000",
     "genre": "A",
     "exhibition": "nexpo",
@@ -159,7 +159,7 @@
     ]
   },
   {
-    "id": "6",
+    "id": "7",
     "koma": "A000",
     "genre": "A",
     "exhibition": "nexpo",
@@ -184,6 +184,36 @@
       },
       {
         "type": "TikTok",
+        "url": "https://www.tiktok.com/@eco-tarokun"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "koma": "C000",
+    "genre": "C",
+    "exhibition": "gwpe",
+    "overseas": true,
+    "countryEng": "the Philippines",
+    "country": "フィリピン",
+    "name": "会社名がとてもとても長かった場合の表示テスト",
+    "nameEng": "Display Test for Cases Where the Company Name Is Very, Very Long",
+    "order": "カイシャメイガトテモナガイ",
+    "orderEng": "DISPLAYTEST",
+    "webSite": "https://tailwindcss.com/",
+    "contents": "会社の説明文もとても長かった時のテスト。会社の説明文もとても長かった時のテスト。会社の説明文もとても長かった時のテスト。会社の説明文もとても長かった時のテスト。会社の説明文もとても長かった時のテスト。",
+    "contentsEng": "A test where the company description was also very long. A test where the company description was also very long. A test where the company description was also very long. A test where the company description was also very long. A test where the company description was also very long.",
+    "sns": [
+      {
+        "type": "Facebook",
+        "url": "https://www.youtube.com/c/eco-tarokun"
+      },
+      {
+        "type": "LinkedIn",
+        "url": "https://www.instagram.com/eco-tarokun"
+      },
+      {
+        "type": "Instagram",
         "url": "https://www.tiktok.com/@eco-tarokun"
       }
     ]
