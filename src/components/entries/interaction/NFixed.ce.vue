@@ -30,7 +30,10 @@ const displayClass = computed<string>(() => {
 </script>
 
 <template>
-  <div class="pointer-events-none fixed" :class="`${displayClass} ${positionOptions[position]}`">
+  <div
+    class="pointer-events-none fixed z-20"
+    :class="`${displayClass} ${positionOptions[position]}`"
+  >
     <slot class="pointer-events-auto" />
     <BtnClose size="sm" class="pointer-events-auto" @click="dismiss()"></BtnClose>
   </div>
