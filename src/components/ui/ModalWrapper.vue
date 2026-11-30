@@ -11,7 +11,7 @@ defineProps<{
 
 <template>
   <Teleport to="body">
-    <OverlayBase v-show="visible" @click="closeAction">
+    <OverlayBase :visible="visible" @click="closeAction">
       <TransitionScale>
         <div v-show="visible" role="dialog" @click.stop>
           <slot></slot>
