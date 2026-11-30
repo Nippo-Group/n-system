@@ -30,8 +30,8 @@ const languageButtonClass = cn(variantConceptMap['flat']('info'), 'border hover:
 
 <template>
   <div class="bg-white p-2 md:p-4 shadow-md border-t-4 border-primary">
-    <div class="m-auto flex max-w-6xl justify-center align-bottom lg:justify-normal">
-      <div class="flex-none">
+    <div class="m-auto lg:grid lg:grid-cols-3 lg:max-w-6xl lg:gap-4">
+      <div class="flex items-center">
         <component
           :is="LinkTop ? 'a' : 'span'"
           :href="LinkTop ? LinkTop.href : undefined"
@@ -41,9 +41,9 @@ const languageButtonClass = cn(variantConceptMap['flat']('info'), 'border hover:
           <slot>{{ title }}</slot>
         </component>
       </div>
-      <div class="hidden grow lg:block"></div>
-      <nav class="hidden flex-none lg:block">
-        <div class="m-auto flex w-full max-w-5xl justify-between gap-2">
+
+      <nav class="hidden lg:block lg:col-span-2">
+        <div class="m-auto flex w-full max-w-5xl justify-end gap-2 flex-wrap">
           <div v-for="item in navigation" :key="item.id">
             <ListNavMenu
               v-if="item.type === 'group'"

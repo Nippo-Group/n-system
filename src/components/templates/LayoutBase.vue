@@ -23,6 +23,7 @@ const props = withDefaults(
 const { siteTitle, copyright, navigation, logoImage } = useConfig(props.jsonPath)
 const { drawer, operateDrawer, dismissDrawer } = useDrawer()
 
+// ツールバー（画面上部）用のナビゲーション（`others`に分類されたものを除く）
 const toolBarNav = computed(() => {
   return navigation.value?.filter((nav) => nav.id !== 'others')
 })
