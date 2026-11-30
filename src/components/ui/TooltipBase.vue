@@ -52,7 +52,7 @@ const colorStyleMap = {
       :style="floatingStyles"
       :class="
         cn(
-          'rounded z-50 inline-block max-w-96 whitespace-normal break-words p-2 text-sm shadow-lg transition-opacity delay-150 ease-in-out',
+          'rounded z-50 inline-block max-w-96 whitespace-normal wrap-break-word p-2 text-sm shadow-lg transition-opacity delay-150 ease-in-out',
           visible && isPositioned ? 'visible opacity-100' : 'invisible opacity-0',
           colorStyleMap[props.color],
           props.className,
