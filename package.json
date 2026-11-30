@@ -19,6 +19,7 @@
   },
   "packageManager": "pnpm@12.23.0",
   "dependencies": {
+    "@floating-ui/vue": "^2.0.1",
     "@headlessui/vue": "^1.7.23",
     "@vueuse/core": "^15.1.0",
     "dompurify": "^3.5.0",

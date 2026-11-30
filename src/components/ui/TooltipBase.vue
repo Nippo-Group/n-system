@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/vue'
+import { computed, ref } from 'vue'
+
 import { useModal } from '@/composables/useModal'
 import vClickOutside from '@/directives/clickOutside'
 import { cn } from '@/lib/cn'
@@ -9,41 +12,50 @@ export type TooltipProps = {
   className?: string
 }
 
-// Props
-withDefaults(defineProps<TooltipProps>(), { location: 'top', color: 'light' })
+const props = withDefaults(defineProps<TooltipProps>(), { location: 'top', color: 'light' })
 
-// ツールチップの状態管理
 const { visible, show, dismiss } = useModal()
+const reference = ref<HTMLElement | null>(null)
+const floating = ref<HTMLElement | null>(null)
 
-// 表示位置のスタイル
-const locationStyleMap = {
-  top: '-top-1 left-1/2 -translate-y-full -translate-x-1/2',
-  bottom: '-bottom-1 left-1/2 translate-y-full -translate-x-1/2',
-  right: '-right-1 top-1/2 translate-x-full -translate-y-1/2',
-  left: '-left-1 top-1/2 -translate-x-full -translate-y-1/2',
-}
+const { floatingStyles, isPositioned } = useFloating(reference, floating, {
+  placement: computed(() => props.location),
+  strategy: 'fixed',
+  middleware: [
+    offset(4),
+    flip({ padding: 8 }),
+    shift({ padding: 8 }),
+    size({
+      padding: 8,
+      apply({ availableWidth, elements }) {
+        elements.floating.style.maxWidth = `${Math.min(availableWidth, 384)}px`
+      },
+    }),
+  ],
+  whileElementsMounted: autoUpdate,
+})
 
-// 色のスタイル
 const colorStyleMap = {
-  light: ['bg-white border border-gray-200'],
-  dark: ['bg-slate-800 text-white'],
+  light: 'bg-white border border-gray-200',
+  dark: 'bg-slate-800 text-white',
 }
 </script>
 
 <template>
   <div v-click-outside="dismiss" class="relative inline-block">
-    <button class="hover:opacity-70 cursor-pointer" @click="show()">
+    <button ref="reference" class="hover:opacity-70 cursor-pointer" @click="show()">
       <slot />
     </button>
 
     <div
+      ref="floating"
+      :style="floatingStyles"
       :class="
         cn(
-          'rounded  z-50 p-2 text-sm transition-all delay-150 ease-in-out absolute inline-block whitespace-nowrap shadow-lg',
-          visible ? 'visible opacity-100' : 'invisible opacity-0',
-          locationStyleMap[location],
-          colorStyleMap[color],
-          className,
+          'rounded z-50 inline-block max-w-96 whitespace-normal break-words p-2 text-sm shadow-lg transition-opacity delay-150 ease-in-out',
+          visible && isPositioned ? 'visible opacity-100' : 'invisible opacity-0',
+          colorStyleMap[props.color],
+          props.className,
         )
       "
     >
