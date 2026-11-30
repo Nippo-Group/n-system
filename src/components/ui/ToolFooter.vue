@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <footer class="bg-primary px-4 text-white">
     <div v-if="navigation" class="hidden py-6 md:block">
-      <div class="m-auto flex w-full max-w-5xl flex-wrap gap-6">
+      <div class="m-auto w-full max-w-5xl columns-3 lg:columns-4 gap-8">
         <ListNavGroup
           v-for="item in navigation"
           :key="item.id"
@@ -19,6 +19,7 @@ defineProps<{
           :name="item.name"
           :type="item.type"
           :children="item.children"
+          class="break-inside-avoid mb-8"
         >
         </ListNavGroup>
       </div>
