@@ -78,9 +78,9 @@ const {
   <div class="grid grid-cols-3 gap-2">
     <NContainer1col class="col-span-3 lg:col-span-2">
       <!-- 検索ツールバー -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+      <div class="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-4 gap-2">
         <!-- フォーム送信のデフォルト動作を無効化 -->
-        <form @submit.prevent class="md:col-span-3">
+        <form @submit.prevent class="col-span-2 md:col-span-3">
           <InputSearch
             v-model.trim="stateKeyword"
             :datalist="genreLists[lang]"
@@ -125,7 +125,7 @@ const {
         </BtnBase>
       </div>
 
-      <!-- 状態の表示スペース -->
+      <!-- 絞り込み条件の現在の状態を表示 -->
       <StatusDisplay :statusList="statusList"></StatusDisplay>
 
       <!-- メインの一覧カード -->
@@ -160,7 +160,17 @@ const {
         <LoadingSpinner v-if="isLoading" :show="true" message="loading..."></LoadingSpinner>
 
         <!-- 出展社の一覧リスト -->
-        <ul v-else-if="numExhibitorList" class="divide-y divide-gray-200">
+        <TransitionGroup
+          v-else-if="numExhibitorList"
+          tag="ul"
+          class="divide-y divide-gray-200"
+          enter-active-class="transition-opacity duration-200"
+          enter-from-class="opacity-0"
+          enter-to-class="opacity-100"
+          leave-active-class="transition-opacity duration-200"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
           <template v-for="(exhibitor, index) in exhibitorList" :key="exhibitor.id">
             <ListHeading v-if="showHeading(index)">
               {{ getHeading(index) }}
@@ -178,7 +188,7 @@ const {
               @click="showModal(exhibitor)"
             ></ListItem>
           </template>
-        </ul>
+        </TransitionGroup>
 
         <!-- フィルター後の件数が0件の場合の注意書き -->
         <NotApplicable v-else :lang></NotApplicable>

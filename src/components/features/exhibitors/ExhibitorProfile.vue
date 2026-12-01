@@ -33,13 +33,13 @@ const texts = {
   ja: {
     cat: 'カテゴリー',
     location: '所在地',
-    website: 'ウェブサイト',
+    website: 'ウェブサイトをひらく',
     sns: 'SNS',
   },
   en: {
     cat: 'Categories',
     location: 'Location',
-    website: 'Website',
+    website: 'Open the website',
     sns: 'SNS',
   },
 }
@@ -95,7 +95,7 @@ const texts = {
         <!-- ウェブサイト -->
         <NContainerFlex v-if="webSite" align-items="center" gap="2">
           <NIcon name="link" size="sm"></NIcon>
-          <NLink :href="webSite" type="external" text-aligned>ウェブサイトをひらく</NLink>
+          <NLink :href="webSite" type="external" text-aligned>{{ texts[lang].website }}</NLink>
         </NContainerFlex>
 
         <!-- SNS -->
