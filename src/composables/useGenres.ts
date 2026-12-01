@@ -27,17 +27,6 @@ export const useGenres = (src: string) => {
     return convertListToMap<Genre>(genres.value)
   })
 
-  // ジャンルデータのリスト
-  const genreLists = computed<Record<Lang, string[]>>(() => {
-    const map = genresMap.value
-    const listJa = Object.values(map).map((item) => item['name'])
-    const listEn = Object.values(map).map((item) => item['nameEng'])
-    return {
-      ja: listJa,
-      en: listEn,
-    }
-  })
-
   // ジャンルIDのリスト
   const genreIDs = computed<GenreID[]>(() => {
     return Object.keys(genresMap.value) as GenreID[]
@@ -89,7 +78,6 @@ export const useGenres = (src: string) => {
     genres,
     exhibitionsMap,
     genresMap,
-    genreLists,
     allGenreCount,
     genreIDs,
     getExhibitionIDFromGenreID,

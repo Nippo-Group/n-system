@@ -66,7 +66,7 @@ describe('useGenres', () => {
   })
 
   it('初期状態が正しいこと', () => {
-    const { exhibitions, genres, exhibitionsMap, genresMap, allGenreCount, genreIDs, genreLists } =
+    const { exhibitions, genres, exhibitionsMap, genresMap, allGenreCount, genreIDs } =
       useGenres(mockSrc)
 
     expect(exhibitions.value).toBeUndefined()
@@ -75,7 +75,6 @@ describe('useGenres', () => {
     expect(genresMap.value).toEqual({})
     expect(allGenreCount.value).toBe(0)
     expect(genreIDs.value).toEqual([])
-    expect(genreLists.value).toEqual({ ja: [], en: [] })
   })
 
   it('マウント時にデータを正常にロードできること', async () => {
@@ -135,17 +134,6 @@ describe('useGenres', () => {
 
     expect(wrapper.vm.genreIDs).toEqual(expect.arrayContaining(['genre1', 'genre2', 'genre3']))
     expect(wrapper.vm.genreIDs).toHaveLength(3)
-  })
-
-  it('genreListsが言語ごとに分けられること', async () => {
-    vi.mocked(getJson).mockResolvedValue(mockGenreJson)
-
-    const wrapper = mount(createTestComponent(mockSrc))
-    await wrapper.vm.$nextTick()
-    await flushPromises()
-
-    expect(wrapper.vm.genreLists.ja).toEqual(['ジャンル1', 'ジャンル2', 'ジャンル3'])
-    expect(wrapper.vm.genreLists.en).toEqual(['Genre 1', 'Genre 2', 'Genre 3'])
   })
 
   it('getExhibitionIDFromGenreIDが正しく動作すること', async () => {

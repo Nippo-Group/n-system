@@ -33,15 +33,8 @@ export type ExhibitorsPageProps = {
 export const useExhibitorsPage = (props: ExhibitorsPageProps, confirmRemove: ConfirmFn) => {
   const { lang, isJapanese } = useLang()
 
-  const {
-    exhibitions,
-    exhibitionsMap,
-    genresMap,
-    genreLists,
-    getGenreNameFromID,
-    allGenreCount,
-    genreIDs,
-  } = useGenres(props.genreSrc)
+  const { exhibitions, exhibitionsMap, genresMap, getGenreNameFromID, allGenreCount, genreIDs } =
+    useGenres(props.genreSrc)
 
   const { rawExhibitorList, numRawExhibitorList, isLoading, error, load } = useExhibitorData(
     props.listSrc,
@@ -137,7 +130,6 @@ export const useExhibitorsPage = (props: ExhibitorsPageProps, confirmRemove: Con
     exhibitions,
     exhibitionsMap,
     genresMap,
-    genreLists,
     getGenreNameFromID,
     allGenreCount,
 

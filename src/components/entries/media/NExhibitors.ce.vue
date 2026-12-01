@@ -37,7 +37,6 @@ const {
   isJapanese,
   exhibitionsMap,
   genresMap,
-  genreLists,
   numRawExhibitorList,
   isLoading,
   stateSort,
@@ -83,7 +82,6 @@ const {
         <form @submit.prevent class="col-span-2 md:col-span-3">
           <InputSearch
             v-model.trim="stateKeyword"
-            :datalist="genreLists[lang]"
             :placeholder="isJapanese ? 'キーワードで検索' : 'Search by keyword'"
             @update:model-value="
               stateKeyword ? updateStateSort('search') : updateStateSort('order')
